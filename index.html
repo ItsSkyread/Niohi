@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.mangabaka.org; img-src 'self' https: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#151515">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Niohi">
+<title>Niohi</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header id="barre">
+  <a class="marque" href="#/"><img src="icone.svg" alt="" width="26" height="26">Niohi</a>
+  <nav aria-label="Principale">
+    <a href="#/" data-vue="lecture">Bibliothèque</a>
+    <a href="#/decouvrir" data-vue="decouvrir">Découvrir</a>
+    <a href="#/actus" data-vue="actus">Actus</a>
+    <a href="#/moi" data-vue="moi"><span id="pp" hidden></span>Moi</a>
+  </nav>
+  <button type="button" id="rapide"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.500"/><path d="M13.200 13.200L17 17"/></svg><span>Trouver un manga</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="flou"></button>
+  <button type="button" id="theme" aria-label="Changer entre clair et sombre"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path class="plein" d="M10 3.500a6.500 6.500 0 010 13z"/></svg></button>
+</header>
+<svg width="0" height="0" class="outil" aria-hidden="true"><filter id="lentille" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage result="carte" preserveAspectRatio="none"/><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="doux"/><feDisplacementMap in="doux" in2="carte" scale="56" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<main id="vue" tabindex="-1"></main>
+<div id="voile" hidden></div>
+<aside id="panneau" tabindex="-1" aria-label="Fiche du manga" hidden></aside>
+<dialog id="palette" aria-label="Trouver un manga"></dialog>
+<dialog id="image" aria-label="Choisir une image"></dialog>
+<div id="avis" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
