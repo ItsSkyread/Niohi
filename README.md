@@ -9,9 +9,15 @@ Tous tes mangas, là où tu t’es arrêté.
 [![Ouvrir sur iPhone](https://img.shields.io/badge/iPhone-Ouvrir_Niohi-FFD84A?labelColor=343434)](https://itsskyread.github.io/Niohi/)
 [![Données MangaBaka](https://img.shields.io/badge/Données-MangaBaka-FFD84A?labelColor=343434)](https://mangabaka.org)
 
-[Fonctions](#fonctions) · [Installer](#installer) · [Un seul jaune](#un-seul-jaune) · [Vie privée](#vie-privée) · [Crédits](#crédits)
+[Ouvrir](#ouvrir) · [Fonctions](#fonctions) · [Installer](#installer) · [Un seul jaune](#un-seul-jaune) · [Vie privée](#vie-privée) · [Crédits](#crédits)
 
 <img src="images/banniere.png" alt="La bibliothèque de Niohi sur grand écran, avec la dernière lecture en grand">
+
+## Ouvrir
+
+<a href="https://itsskyread.github.io/Niohi/"><img src="images/telecharger.svg" height="60" alt="Ouvrir Niohi"></a>
+
+*Sur iPhone, dans Safari. Rien à télécharger.*
 
 </div>
 

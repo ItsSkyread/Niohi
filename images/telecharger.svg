@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="233" height="60" viewBox="0 0 233 60" role="img" aria-label="Ouvrir Niohi">
+  <rect x="1" y="1" width="231" height="58" rx="29" fill="#FFD84A"/>
+  <path d="M-7 7 7-7M-4-7H7V4" transform="translate(38 30)" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="133.5" y="37" text-anchor="middle" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#0A0A0B">Ouvrir Niohi</text>
+</svg>
