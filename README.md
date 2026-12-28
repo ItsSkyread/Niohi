@@ -22,9 +22,18 @@ Tous tes mangas, là où tu t’es arrêté.
 - **Fiche** : chapitres, tomes, note et séries liées, sans perdre sa place dans la liste.
 - **Moi** : les chapitres lus, les notes et les genres préférés.
 
-| Bibliothèque | Découvrir | Fiche |
-| :---: | :---: | :---: |
-| <img src="images/bibliotheque.png" alt="La bibliothèque sur téléphone : la lecture en cours et le bouton du chapitre suivant"> | <img src="images/decouvrir.png" alt="Le classement des plus suivis, en couvertures avec leurs chiffres"> | <img src="images/fiche.png" alt="La fiche d’un manga : chapitres, tomes, état, note et lien de lecture"> |
+<table>
+<tr>
+<th width="33%">Bibliothèque</th>
+<th width="33%">Découvrir</th>
+<th width="33%">Fiche</th>
+</tr>
+<tr>
+<td><img src="images/bibliotheque.png" alt="La bibliothèque sur téléphone : la lecture en cours et le bouton du chapitre suivant"></td>
+<td><img src="images/decouvrir.png" alt="Le classement des plus suivis, en couvertures avec leurs chiffres"></td>
+<td><img src="images/fiche.png" alt="La fiche d’un manga : chapitres, tomes, état, note et lien de lecture"></td>
+</tr>
+</table>
 
 Les mangas de ces images sont inventés.
 
