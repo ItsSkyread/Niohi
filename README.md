@@ -35,7 +35,7 @@ Tous tes mangas, là où tu t’es arrêté.
 </tr>
 </table>
 
-Les mangas de ces images sont inventés.
+Captures faites avec une partie de ma bibliothèque. Les couvertures appartiennent à leurs auteurs et éditeurs.
 
 ## Installer
 
