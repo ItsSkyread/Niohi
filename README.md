@@ -6,7 +6,7 @@
 
 Tous tes mangas, là où tu t’es arrêté.
 
-[![Ouvrir sur iPhone](https://img.shields.io/badge/iPhone-Ouvrir_Niohi-FFD84A?labelColor=343434)](https://itsskyread.github.io/Niohi/)
+[![Ouvrir sur iPhone](https://img.shields.io/badge/iPhone-Ouvrir_Niohi-FFD84A?labelColor=343434)](https://niohiapp.github.io/)
 [![Données MangaBaka](https://img.shields.io/badge/Données-MangaBaka-FFD84A?labelColor=343434)](https://mangabaka.org)
 
 [Ouvrir](#ouvrir) · [Fonctions](#fonctions) · [Installer](#installer) · [Un seul jaune](#un-seul-jaune) · [Vie privée](#vie-privée) · [Crédits](#crédits)
@@ -15,7 +15,7 @@ Tous tes mangas, là où tu t’es arrêté.
 
 ## Ouvrir
 
-<a href="https://itsskyread.github.io/Niohi/"><img src="images/telecharger.svg" height="60" alt="Ouvrir Niohi"></a>
+<a href="https://niohiapp.github.io/"><img src="images/telecharger.svg" height="60" alt="Ouvrir Niohi"></a>
 
 *Sur iPhone, dans Safari. Rien à télécharger.*
 
@@ -45,7 +45,7 @@ Captures faites avec une partie de ma bibliothèque. Les couvertures appartienne
 
 ## Installer
 
-1. Ouvrir [Niohi](https://itsskyread.github.io/Niohi/) dans Safari.
+1. Ouvrir [Niohi](https://niohiapp.github.io/) dans Safari.
 2. Toucher Partager, puis « Sur l’écran d’accueil ».
 3. Ouvrir Niohi depuis l’écran d’accueil et y coller son [jeton MangaBaka](https://mangabaka.org/my/settings/api-and-apps).
 
