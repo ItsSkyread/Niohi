@@ -99,7 +99,7 @@ export const cleGenre = (g) => g.toLowerCase().replace(/['’]/g, '').replace(/[
 export const CLASSEMENTS = ['safe', 'suggestive', 'erotica', 'pornographic'];
 const JAMAIS = ['lolicon', 'shotacon']; // jamais proposés, quels que soient les réglages
 // `regles` : 'flou' ou 'cache' par catégorie (genre ou thème), ou par type avec « type: » devant. `series` : mon choix pour un manga précis.
-export const reglages = { montrer: ['safe', 'suggestive'], flouter: ['erotica', 'pornographic'], cacher: [], regles: {}, series: {}, themes: {}, flou: true, sansFlous: false, mesNotes: true };
+export const reglages = { montrer: ['safe', 'suggestive'], flouter: ['erotica', 'pornographic'], cacher: [], regles: {}, series: {}, themes: {}, flou: true, sansFlous: false, mesNotes: true, taille: 'moyen', epingles: [], laisses: {} };
 try { Object.assign(reglages, JSON.parse(localStorage.getItem('niohi.reglages') ?? '{}')); } catch { localStorage.removeItem('niohi.reglages'); }
 for (const k of reglages.genresFlous ?? []) reglages.regles[k] ??= 'flou'; // réglage de la version 2.2
 delete reglages.genresFlous;
@@ -173,10 +173,19 @@ export async function decouvrir(f, page = 1) {
   return { fiches: calme(fiches(j)).filter((s) => !f.filtre?.cacher || !biblio.has(String(s.id))), suite: j.pagination?.next != null, total: j.pagination?.count ?? null };
 }
 
-export async function lireFiche(id, sauts = 0) {
+async function chercherFiche(id, sauts = 0) {
   const s = fiche((await appel(`/v1/series/${id}`)).data ?? {});
-  return s.fusion && sauts < 3 ? lireFiche(s.fusion, sauts + 1) : s;
+  return s.fusion && sauts < 3 ? chercherFiche(s.fusion, sauts + 1) : s;
 }
+const lues = new Map();
+/** Une fiche déjà lue revient tout de suite pendant cinq minutes. Le survol d'une couverture s'en sert pour prendre de l'avance. */
+export function lireFiche(id) {
+  id = String(id); const m = lues.get(id); if (m && Date.now() - m.quand < 3e5) return m.s;
+  const s = chercherFiche(id); lues.set(id, { quand: Date.now(), s }); s.catch(() => lues.delete(id));
+  if (lues.size > 120) lues.delete(lues.keys().next().value);
+  return s;
+}
+export const estLue = (id) => lues.has(String(id));
 export const semblables = async (id) => calme(fiches(await appel(`/v1/series/${id}/similar`, { limit: 20 })));
 export const liens = async (id) => tousLiens(liste(await appel(`/v1/series/${id}/links`)));
 export const relations = async (id) => liste(await appel(`/v1/series/${id}/relationships`, { limit: 50 }))
@@ -205,6 +214,22 @@ const CLE = 'niohi.biblio';
 export const biblio = new Map();
 let lue = false;
 
+/* Les chapitres sortis depuis la dernière visite : MangaBaka ne donne que le total, on compare donc avec celui d'avant. */
+export const sorties = [];
+try { sorties.push(...JSON.parse(localStorage.getItem('niohi.sorties') ?? '[]')); } catch { localStorage.removeItem('niohi.sorties'); }
+function noterSortie(id, avant, apres) {
+  if (!(avant > 0 && apres > avant)) return;
+  const i = sorties.findIndex((x) => x.id === id), vieille = i < 0 ? null : sorties.splice(i, 1)[0];
+  sorties.unshift({ id, de: vieille?.de ?? avant, a: apres, quand: new Date().toISOString() });
+  const limite = new Date(Date.now() - 30 * 864e5).toISOString(), l = sorties.filter((x) => x.quand > limite).slice(0, 150);
+  sorties.splice(0, sorties.length, ...l); localStorage.setItem('niohi.sorties', JSON.stringify(l));
+}
+/** La fiche complète remplace celle de la bibliothèque. */
+export function rafraichir(s) {
+  const e = biblio.get(String(s.id)); if (!e) return;
+  noterSortie(String(s.id), e.fiche.chapitres, s.chapitres); e.fiche = { ...s }; garder();
+}
+
 function garder() {
   // Résumés et liens prendraient trop de place : on les relit sur la fiche. Les thèmes servent aux filtres.
   const l = [...biblio.values()].map((e) => ({ ...e, fiche: { ...e.fiche, resume: '', liens: [], ailleurs: [] } }));
@@ -214,13 +239,26 @@ export function relire() {
   if (lue) return; lue = true;
   try { for (const e of JSON.parse(localStorage.getItem(CLE) ?? '[]')) biblio.set(String(e.fiche.id), e); } catch { localStorage.removeItem(CLE); }
 }
-export function oublier() { biblio.clear(); localStorage.removeItem(CLE); }
+export function oublier() { biblio.clear(); sorties.length = 0; localStorage.removeItem('niohi.sorties'); localStorage.removeItem(CLE); }
 
 const entree = (x) => {
   const e = x.entry ?? x, s = x.Series ?? x.series;
   if (!s) return null;
   return { fiche: fiche(s), etat: e.state, chapitre: nombre(e.progress_chapter) ?? 0, tome: nombre(e.progress_volume) ?? 0, note: nombre(e.rating), memo: e.note ?? '', maj: e.updated_at ?? e.created_at ?? '' };
 };
+
+/** Temps de lecture par œuvre, compté par Dokja sur ce PC : { tachimanga, pc, iphone, estime } en secondes. Vide sur iPhone et sans Dokja. */
+export const temps = new Map();
+export async function lireTemps() {
+  if (tel) return false;
+  let o; try { o = (await (await fetch('/local/temps')).json()).oeuvres; } catch { return false; }
+  // Fichier absent ou illisible à cet instant : on garde ce qu'on savait.
+  if (!o || typeof o !== 'object') return false;
+  const avant = JSON.stringify([...temps]); temps.clear();
+  for (const [id, t] of Object.entries(o)) { const l = Object.entries(t ?? {}).filter(([, s]) => Number.isFinite(s) && s > 0); if (l.length) temps.set(id, Object.fromEntries(l)); }
+  return avant !== JSON.stringify([...temps]);
+}
+export const tempsDe = (id) => Object.values(temps.get(String(id)) ?? {}).reduce((n, s) => n + s, 0);
 
 const ecritures = new Map(); // une écriture à la fois par manga, sinon deux « +1 » rapides peuvent arriver dans le désordre
 let revision = 0;
@@ -237,6 +275,7 @@ export async function synchroniser() {
     // Une lecture notée pendant la synchro serait écrasée par une réponse plus ancienne : on relit.
     if ((depart !== revision || ecritures.size) && essai < 2) { await Promise.allSettled([...ecritures.values()]); continue; }
     if (depart !== revision || ecritures.size) return;
+    for (const [k, v] of recue) noterSortie(k, biblio.get(k)?.fiche.chapitres, v.fiche.chapitres);
     biblio.clear(); for (const [k, v] of recue) biblio.set(k, v);
     garder(); return;
   }
